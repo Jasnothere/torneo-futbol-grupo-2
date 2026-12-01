@@ -71,3 +71,23 @@ class PartidoSerializer(serializers.ModelSerializer):
                 {"visitante": "Un equipo no puede jugar contra sí mismo."}
             )
         return attrs
+
+class ResultadoSerializer(serializers.Serializer):
+    """Valida el cuerpo de la acción registrar-resultado."""
+
+    mensaje_negativo = "Los goles no pueden ser negativos."
+
+    goles_local = serializers.IntegerField(
+        min_value=0, error_messages={"min_value": mensaje_negativo}
+    )
+    goles_visitante = serializers.IntegerField(
+        min_value=0, error_messages={"min_value": mensaje_negativo}
+    )
+
+    def validate(self, attrs):
+        partido = self.context["partido"]
+        if partido.estado == Partido.Estado.JUGADO:
+            raise serializers.ValidationError(
+                "Este partido ya tiene un resultado registrado."
+            )
+        return attrs

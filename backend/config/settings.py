@@ -151,6 +151,7 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "API del grupo",  # cámbialo por el nombre de tu proyecto
+    "TITLE": "API del grupo",
+    "DESCRIPTION": "API de equipos, jugadores y partidos de la liga universitaria.",  # cámbialo por el nombre de tu proyecto
     "VERSION": "1.0.0",
 }
