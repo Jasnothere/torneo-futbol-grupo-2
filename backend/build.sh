@@ -12,3 +12,6 @@ python manage.py migrate
 if [ -n "$DJANGO_SUPERUSER_USERNAME" ]; then
   python manage.py createsuperuser --no-input || true
 fi
+
+# Carga los datos de prueba del torneo solo si la base está vacía.
+python manage.py poblar_torneo
