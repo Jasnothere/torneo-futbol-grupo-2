@@ -10,6 +10,7 @@ services:
   - type: web
     name: api-drf
     runtime: python
+    rootDir: backend
     plan: free
     buildCommand: "bash build.sh"
     startCommand: "python -m gunicorn config.wsgi:application"
