@@ -51,6 +51,7 @@ class Jugador(ConCreador):
 
     class Meta:
         ordering = ["numero"]
+        verbose_name_plural = "jugadores"
         constraints = [
             models.UniqueConstraint(
                 fields=["equipo", "numero"],
