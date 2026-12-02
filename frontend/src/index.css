@@ -24,3 +24,8 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .tabla { width: 100%; border-collapse: collapse; background: white; }
 .tabla th, .tabla td { padding: 0.5rem; border-bottom: 1px solid #dde4dc; text-align: left; }
 .paginacion { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+.ficha { background: white; padding: 1.5rem; border-radius: 8px; }
+.ficha dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; }
+.ficha dt { font-weight: 600; }
+.ficha dd { margin: 0; }
+.dorsal { color: #1f6b3a; }
