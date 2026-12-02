@@ -59,11 +59,13 @@ INSTALLED_APPS = [
     "rest_framework",
     "django_filters",
     "drf_spectacular",
+    "corsheaders",
     # Tus apps: agrégalas aquí
     "torneo",
 ]
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -164,3 +166,10 @@ SPECTACULAR_SETTINGS = {
 }
 
 FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID", "")
+
+CORS_ALLOWED_ORIGINS = [
+    origen.strip()
+    for origen in os.environ.get("CORS_ALLOWED_ORIGINS", "http://localhost:5173").split(",")
+    if origen.strip()
+]
+CORS_URLS_REGEX = r"^/api/.*$"
