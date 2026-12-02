@@ -1,6 +1,7 @@
 from django.db.models import Q
-from rest_framework import viewsets
+from rest_framework import generics, viewsets
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from .models import Equipo, Jugador, Partido
@@ -9,10 +10,28 @@ from .serializers import (
     JugadorSerializer,
     PartidoSerializer,
     ResultadoSerializer,
+    YoSerializer,
 )
 
 
-class EquipoViewSet(viewsets.ModelViewSet):
+class AsignaCreadorMixin:
+    """Al crear, creado_por sale del usuario del token, nunca del cuerpo."""
+
+    def perform_create(self, serializer):
+        serializer.save(creado_por=self.request.user)
+
+
+class YoView(generics.RetrieveAPIView):
+    """GET /api/yo/: nombre y correo de quien hace la petición."""
+
+    serializer_class = YoSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self):
+        return self.request.user
+
+
+class EquipoViewSet(AsignaCreadorMixin, viewsets.ModelViewSet):
     queryset = Equipo.objects.select_related("creado_por")
     serializer_class = EquipoSerializer
 
@@ -30,7 +49,7 @@ class EquipoViewSet(viewsets.ModelViewSet):
         return self.get_paginated_response(serializer.data)
 
 
-class JugadorViewSet(viewsets.ModelViewSet):
+class JugadorViewSet(AsignaCreadorMixin, viewsets.ModelViewSet):
     queryset = Jugador.objects.select_related("equipo", "creado_por")
     serializer_class = JugadorSerializer
     filterset_fields = ["equipo", "posicion"]
@@ -39,7 +58,7 @@ class JugadorViewSet(viewsets.ModelViewSet):
     ordering = ["numero"]
 
 
-class PartidoViewSet(viewsets.ModelViewSet):
+class PartidoViewSet(AsignaCreadorMixin, viewsets.ModelViewSet):
     queryset = Partido.objects.select_related("local", "visitante", "creado_por")
     serializer_class = PartidoSerializer
     filterset_fields = {
@@ -59,7 +78,7 @@ class PartidoViewSet(viewsets.ModelViewSet):
     )
     def registrar_resultado(self, request, pk=None):
         """POST /api/partidos/{id}/registrar-resultado/: guarda el marcador."""
-        partido = self.get_object()
+        partido = self.get_object()  # aquí se revisa EsCreadorOSoloLectura
         serializer = self.get_serializer(data=request.data, context={"partido": partido})
         serializer.is_valid(raise_exception=True)
 
