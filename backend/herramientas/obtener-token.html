@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Token de Firebase · solo para pruebas</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+    textarea { width: 100%; font-family: monospace; font-size: 12px; }
+    button { padding: .5rem 1rem; margin-right: .5rem; }
+    .aviso { background: #fff4e5; border-left: 4px solid #f0a020; padding: .5rem 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Token de Firebase para probar la API</h1>
+  <p class="aviso">
+    Solo para pruebas con el cliente HTTP. El token es personal y vence en una hora:
+    no lo compartas, no lo pegues en chats y no lo guardes en la colección.
+  </p>
+
+  <button id="entrar">Entrar con Google</button>
+  <button id="salir">Salir</button>
+  <p id="quien">Sin sesión.</p>
+
+  <textarea id="token" rows="8" readonly placeholder="Aquí aparece tu ID Token"></textarea>
+  <p><button id="copiar">Copiar token</button> <button id="renovar">Renovar token</button></p>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    // Configuración WEB de Firebase: no es secreta (también la tendrá el frontend).
+    // Pégala aquí desde: Configuración del proyecto > General > Tus apps.
+    const firebaseConfig = {
+      apiKey: "AIzaSyA34jKc774xiaB_ThFGg_Ep1LltHCiqUw4",
+      authDomain: "jasnot-b4172.firebaseapp.com",
+      projectId: "jasnot-b4172",
+      appId: "1:920366541149:web:f7d4c7b1393eeb248da0b4",
+    };
+
+    const auth = getAuth(initializeApp(firebaseConfig));
+    const $ = (id) => document.getElementById(id);
+
+    async function mostrarToken(usuario, forzar = false) {
+      $("token").value = await usuario.getIdToken(forzar);
+    }
+
+    onAuthStateChanged(auth, async (usuario) => {
+      if (usuario) {
+        $("quien").textContent = `Sesión de ${usuario.displayName} (${usuario.email})`;
+        await mostrarToken(usuario);
+      } else {
+        $("quien").textContent = "Sin sesión.";
+        $("token").value = "";
+      }
+    });
+
+    $("entrar").onclick = () => signInWithPopup(auth, new GoogleAuthProvider());
+    $("salir").onclick = () => signOut(auth);
+    $("renovar").onclick = () => auth.currentUser && mostrarToken(auth.currentUser, true);
+    $("copiar").onclick = () => navigator.clipboard.writeText($("token").value);
+  </script>
+</body>
+</html>
