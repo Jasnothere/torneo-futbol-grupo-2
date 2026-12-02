@@ -1,0 +1,17 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1d2a1f;
+  background: #f4f7f2;
+}
+body { margin: 0; }
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: #1f6b3a;
+  color: white;
+}
+.marca { color: white; font-weight: 700; text-decoration: none; }
+.contenido { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+.error { color: #b3261e; }
