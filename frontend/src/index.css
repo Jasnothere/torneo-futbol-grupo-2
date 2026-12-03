@@ -36,3 +36,7 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .campo-error { margin: 0; font-size: 0.9rem; }
 .acciones { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; }
 .encabezado { display: flex; align-items: center; justify-content: space-between; }
+.menu { display: flex; gap: 1.25rem; align-items: center; }
+.menu a { color: white; }
+.resultado { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.resultado input { width: 3.5rem; }
