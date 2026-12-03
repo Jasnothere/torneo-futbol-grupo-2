@@ -30,3 +30,4 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .ficha dd { margin: 0; }
 .dorsal { color: #1f6b3a; }
 .sesion { display: flex; gap: 0.75rem; align-items: center; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; }
