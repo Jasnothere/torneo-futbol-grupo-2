@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { pedir } from "../api";
 import { Cargando, MensajeError } from "../componentes/Estado.jsx";
+import { useSesion } from "../sesion/SesionContext.jsx";
 
 const POSICIONES = {
   portero: "Portero",
@@ -14,6 +15,7 @@ const POSICIONES = {
 };
 
 export default function ListaJugadores() {
+  const { usuario } = useSesion();
   const [parametros, setParametros] = useSearchParams();
   const busqueda = parametros.get("search") ?? "";
   const equipo = parametros.get("equipo") ?? "";
@@ -28,7 +30,9 @@ export default function ListaJugadores() {
 
   // Equipos para el filtro (se cargan una vez).
   useEffect(() => {
-    pedir("/equipos/").then((r) => setEquipos(r.results)).catch(() => setEquipos([]));
+    pedir("/equipos/")
+      .then((r) => setEquipos(r.results))
+      .catch(() => setEquipos([]));
   }, []);
 
   // Jugadores: se piden de nuevo cada vez que cambian los criterios.
@@ -67,7 +71,10 @@ export default function ListaJugadores() {
 
   return (
     <section>
-      <h1>Jugadores</h1>
+      <div className="encabezado">
+        <h1>Jugadores</h1>
+        {usuario && <Link to="/jugadores/nuevo">+ Nuevo jugador</Link>}
+      </div>
 
       <form className="filtros" onSubmit={buscar}>
         <input
@@ -93,7 +100,12 @@ export default function ListaJugadores() {
       </form>
 
       {cargando && <Cargando texto="Cargando jugadores…" />}
-      {error && <MensajeError error={error} alReintentar={() => setIntento((n) => n + 1)} />}
+      {error && (
+        <MensajeError
+          error={error}
+          alReintentar={() => setIntento((n) => n + 1)}
+        />
+      )}
 
       {!cargando && !error && datos && (
         <>
@@ -125,13 +137,19 @@ export default function ListaJugadores() {
           )}
 
           <nav className="paginacion">
-            <button disabled={!datos.previous} onClick={() => cambiar({ page: String(pagina - 1) })}>
+            <button
+              disabled={!datos.previous}
+              onClick={() => cambiar({ page: String(pagina - 1) })}
+            >
               ← Anterior
             </button>
             <span>
               Página {pagina} de {totalPaginas} · {datos.count} jugadores
             </span>
-            <button disabled={!datos.next} onClick={() => cambiar({ page: String(pagina + 1) })}>
+            <button
+              disabled={!datos.next}
+              onClick={() => cambiar({ page: String(pagina + 1) })}
+            >
               Siguiente →
             </button>
           </nav>
