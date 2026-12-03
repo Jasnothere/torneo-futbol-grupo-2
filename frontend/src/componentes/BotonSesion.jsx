@@ -20,6 +20,15 @@ export default function BotonSesion() {
   if (usuario) {
     return (
       <div className="sesion">
+        {/* Requisito 4: con sesión se ven el nombre y la FOTO del usuario */}
+        {usuario.photoURL && (
+          <img
+            src={usuario.photoURL}
+            alt=""
+            className="avatar"
+            referrerPolicy="no-referrer"
+          />
+        )}
         <span>{usuario.displayName}</span>
         <button onClick={salir}>Salir</button>
       </div>
