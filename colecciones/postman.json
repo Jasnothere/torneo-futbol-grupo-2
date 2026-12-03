@@ -1,0 +1,120 @@
+{
+  "info": {
+    "_postman_id": "a0bc2e0d-33b4-4731-9673-4ba5fb3a26da",
+    "name": "torneo",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52797593",
+    "_collection_link": "https://go.postman.co/collection/52797593-a0bc2e0d-33b4-4731-9673-4ba5fb3a26da?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01-sin-token-401",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Prueba Evidencia\", \"numero\": 77, \"posicion\": \"medio\", \"equipo\": 1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base}}/api/jugadores/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "jugadores",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02-con-token-201",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Prueba Evidencia\", \"numero\": 67, \"posicion\": \"medio\", \"equipo\": 1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base}}/api/jugadores/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "jugadores",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03-otro-usuario-403",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Prueba Evidencia\", \"numero\": 67, \"posicion\": \"medio\", \"equipo\": 1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base}}/api/jugadores/19/",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "jugadores",
+            "19",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
