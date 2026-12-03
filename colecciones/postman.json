@@ -108,7 +108,7 @@
           }
         },
         "url": {
-          "raw": "https://api-drf-0cml.onrender.com/api/jugadores/19/",
+          "raw": "https://api-drf-0cml.onrender.com/api/jugadores/20/",
           "protocol": "https",
           "host": [
             "api-drf-0cml",
@@ -118,7 +118,7 @@
           "path": [
             "api",
             "jugadores",
-            "19",
+            "20",
             ""
           ]
         }
