@@ -2,13 +2,14 @@ import { Link, Navigate, Route, Routes } from "react-router-dom";
 import DetalleJugador from "./paginas/DetalleJugador.jsx";
 import ListaJugadores from "./paginas/ListaJugadores.jsx";
 import NoEncontrada from "./paginas/NoEncontrada.jsx";
+import BotonSesion from "./componentes/BotonSesion.jsx";
 
 export default function App() {
   return (
     <>
       <header className="barra">
         <Link to="/" className="marca">⚽ Torneo · Grupo 2</Link>
-        {/* Aquí irá el botón de Google (Isabella) */}
+        <BotonSesion/>
       </header>
       <main className="contenido">
         <Routes>
