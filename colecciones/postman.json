@@ -26,9 +26,12 @@
           }
         },
         "url": {
-          "raw": "{{base}}/api/jugadores/",
+          "raw": "https://api-drf-0cml.onrender.com/api/jugadores/",
+          "protocol": "https",
           "host": [
-            "{{base}}"
+            "api-drf-0cml",
+            "onrender",
+            "com"
           ],
           "path": [
             "api",
@@ -56,7 +59,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\"nombre\": \"Prueba Evidencia\", \"numero\": 67, \"posicion\": \"medio\", \"equipo\": 1}",
+          "raw": "{\"nombre\": \"Prueba Evidencia\", \"numero\": 68, \"posicion\": \"medio\", \"equipo\": 1}",
           "options": {
             "raw": {
               "language": "json"
@@ -64,9 +67,12 @@
           }
         },
         "url": {
-          "raw": "{{base}}/api/jugadores/",
+          "raw": "https://api-drf-0cml.onrender.com/api/jugadores/",
+          "protocol": "https",
           "host": [
-            "{{base}}"
+            "api-drf-0cml",
+            "onrender",
+            "com"
           ],
           "path": [
             "api",
@@ -94,7 +100,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\"nombre\": \"Prueba Evidencia\", \"numero\": 67, \"posicion\": \"medio\", \"equipo\": 1}",
+          "raw": "{\"nombre\": \"Prueba Evidencia\", \"numero\": 68, \"posicion\": \"medio\", \"equipo\": 1}",
           "options": {
             "raw": {
               "language": "json"
@@ -102,9 +108,12 @@
           }
         },
         "url": {
-          "raw": "{{base}}/api/jugadores/19/",
+          "raw": "https://api-drf-0cml.onrender.com/api/jugadores/19/",
+          "protocol": "https",
           "host": [
-            "{{base}}"
+            "api-drf-0cml",
+            "onrender",
+            "com"
           ],
           "path": [
             "api",
