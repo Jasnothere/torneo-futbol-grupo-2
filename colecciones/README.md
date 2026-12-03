@@ -1,9 +1,7 @@
 # Colecciones
 
-Guarda aquí la colección de peticiones que usaste para navegar tu API.
+`postman.json`: colección de Postman con las tres peticiones de las evidencias.
 
-- **Bruno**: crea la colección dentro de esta carpeta, por ejemplo en `colecciones/bruno/`. Bruno guarda cada petición como un archivo `.bru`; súbelos tal cual.
-- **Postman**: exporta la colección (*Export > Collection v2.1*) y guárdala como `colecciones/postman.json`.
-- **Insomnia**: exporta la colección y guárdala como `colecciones/insomnia.json` o `.yaml`.
-
-Usa una variable para la URL base, por ejemplo `{{base}}` con el valor `https://tu-api.onrender.com`, así la misma colección sirve contra tu Codespace y contra Render.
+- Usa dos variables del environment: `base` (por ejemplo `https://api-drf-0cml.onrender.com`) y `token`.
+- El token **no** está en el archivo. Cada persona lo pone en su propio environment, que no se exporta.
+- Antes de exportar de nuevo la colección, revisar que en el archivo no aparezca `eyJ` (así empiezan los tokens).

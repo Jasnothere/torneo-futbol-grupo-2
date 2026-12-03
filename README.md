@@ -1,85 +1,94 @@
-# Plantilla: API con Django REST Framework
+# Torneo de fútbol · Grupo 2
 
-Proyecto base para la actividad de API desplegada de Programación Web. Trae resuelta la configuración del entorno y del despliegue; la API la construyes tú.
+Aplicación completa con inicio de sesión de Google (Programación Web, UFPS). Variante **B · Torneo de fútbol**: equipos, jugadores y partidos de una liga universitaria.
 
-## Qué trae
+| | URL |
+|---|---|
+| Frontend (Vercel) | https://torneo-futbol-grupo-2.vercel.app |
+| API (Render) | https://api-drf-0cml.onrender.com/api/ |
+| Documentación de la API (Swagger) | https://api-drf-0cml.onrender.com/api/docs/ |
 
-- Django 6.1.2 con Django REST Framework, django-filter y drf-spectacular ya instalados y registrados.
-- `config/settings.py` preparado para correr igual en tu Codespace y en Render: lee la clave secreta, el modo de depuración y la base de datos de variables de entorno.
-- Swagger listo en `/api/docs/` y el esquema OpenAPI en `/api/schema/`.
-- Configuración de GitHub Codespaces (`.devcontainer/`), para trabajar desde el navegador.
-- Archivos de despliegue para Render: `build.sh`, `render.yaml` y `.python-version`.
-- `herramientas/verificar.py`, que revisa tu API desplegada contra el contrato de la actividad.
-- Las carpetas `evidencias/` y `colecciones/`, vacías, para tus entregables.
+> El plan gratis de Render se duerme con la inactividad: la primera petición del día puede tardar cerca de un minuto.
 
-Lo que no trae: tu app, tus modelos, serializadores, vistas ni rutas.
+**Integrantes:** Jasnot (Jasnothere) e Isabella Cobos.
 
-## 1. Crea tu repositorio
+## Cómo funciona
 
-1. En la página de esta plantilla, haz clic en **Use this template > Create a new repository**.
-2. Créalo en la cuenta de uno de los integrantes, público, con un nombre como `api-grupo-4`.
-3. En **Settings > Collaborators**, agrega a los otros dos integrantes. Cada uno acepta la invitación desde su correo o desde github.com.
+1. Vercel entrega la página de React al navegador.
+2. La página inicia sesión con Google a través de Firebase y obtiene un **ID token** (un JWT firmado por Google).
+3. Cada petición a la API que necesita sesión lleva `Authorization: Bearer <token>`. Django verifica la firma del token con las llaves públicas de Google antes de hacer cualquier cosa.
+4. Leer es público. Crear exige sesión. Editar, borrar y registrar un resultado solo lo puede hacer quien creó el registro (si no, la API responde 403).
 
-## 2. Abre tu Codespace
+## Estructura
 
-1. En tu repositorio: **Code > Codespaces > Create codespace on main**.
-2. Espera a que termine de instalar. La primera vez tarda unos minutos porque instala los paquetes y corre las migraciones.
-3. En la terminal:
+```
+backend/       API: Django + Django REST Framework + PostgreSQL (Render)
+  torneo/        modelos, serializadores, vistas, autenticación y permisos
+  herramientas/  obtener-token.html (token de prueba) y verificar.py (revisa la API desplegada)
+frontend/      Página: React + Vite + React Router + Firebase Auth (Vercel)
+colecciones/   Colección de Postman para probar la API (sin tokens)
+evidencias/    Capturas 401 / 201 / 403 contra Render
+render.yaml    Blueprint de Render (rootDir: backend)
+```
 
-```bash
+## Levantar el proyecto en tu equipo (Windows, cmd)
+
+Necesitas Python 3.13 o superior, Node.js LTS y Git.
+
+### Backend (terminal 1)
+
+```
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py poblar_torneo
+set FIREBASE_PROJECT_ID=jasnot-b4172
 python manage.py runserver
 ```
 
-4. Aparece un aviso para abrir el puerto 8000. Ábrelo. Prueba `/admin/` y `/api/docs/`. `/api/` responde 404 hasta que agregues tu router.
+- API en http://127.0.0.1:8000/api/ y Swagger en http://127.0.0.1:8000/api/docs/.
+- Sin `DATABASE_URL` usa SQLite. `poblar_torneo` carga datos de prueba (solo si la base está vacía).
+- `set` solo vale para esa ventana de cmd: repítelo si abres otra.
 
-Cuando termines de trabajar, detén el Codespace en github.com/codespaces. La cuenta gratis trae 120 horas de cómputo al mes, y un Codespace de 2 núcleos gasta 2 por cada hora encendido.
+### Frontend (terminal 2)
 
-## 3. Construye tu API
-
-```bash
-python manage.py startapp nombre_de_tu_app
+```
+cd frontend
+copy .env.example .env
+npm install
+npm run dev
 ```
 
-- Agrega la app en `INSTALLED_APPS` de `config/settings.py`.
-- Crea `nombre_de_tu_app/urls.py` con tu router e inclúyelo en `config/urls.py` con `path("api/", include("nombre_de_tu_app.urls"))`.
-- Completa el diccionario `REST_FRAMEWORK` de `settings.py` con lo que pide el contrato, por ejemplo la paginación.
-- Cambia `TITLE` en `SPECTACULAR_SETTINGS` por el nombre de tu proyecto.
+Llena `frontend/.env` con la configuración web de Firebase (Configuración del proyecto > General > Tus apps) y `VITE_API_URL=http://127.0.0.1:8000/api`. La página queda en http://localhost:5173.
 
-Haz commits pequeños y frecuentes, y que cada integrante haga los suyos.
+### Probar la API con Postman
 
-## 4. Despliega en Render
+Importa `colecciones/postman.json` y crea un environment con `base = https://api-drf-0cml.onrender.com` (o `http://127.0.0.1:8000` en local) y `token` = tu ID token de Firebase. El token se saca entrando con Google en la página y mirando en F12 → Network la petición `yo/` → encabezado `Authorization` (lo que va después de `Bearer `), o con `backend/herramientas/obtener-token.html` (`python -m http.server 5500` en esa carpeta y abrir http://localhost:5500/obtener-token.html). El token es personal y vence en una hora: no se comparte, no se pega en chats y no se exporta en la colección.
 
-1. Crea una cuenta en render.com con tu usuario de GitHub.
-2. En el panel: **New > Blueprint**, y elige tu repositorio. Render lee `render.yaml` y crea dos cosas, ambas en plan gratis: la base de datos Postgres y el servicio web.
-3. Te pide tres valores para el usuario administrador: `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL` y `DJANGO_SUPERUSER_PASSWORD`. Escríbelos y guárdalos; con ellos entras a `/admin/`.
-4. Espera a que el despliegue termine. Tu API queda en una URL como `https://api-drf-xxxx.onrender.com/api/`.
+## Variables de entorno
 
-Cada `git push` a `main` vuelve a desplegar.
+Los nombres están en `backend/.env.example` y `frontend/.env.example`. Los valores reales van en los paneles de Render y Vercel, nunca en el repositorio.
 
-**Si prefieres hacerlo a mano**, sin Blueprint: crea primero una base **Postgres** gratis y luego un **Web Service** con estos datos:
+| Variable | Dónde | ¿Secreta? |
+|---|---|---|
+| `SECRET_KEY` | Render (generada por el Blueprint) | Sí |
+| `DATABASE_URL` | Render (la pone la base Postgres) | Sí |
+| `DJANGO_SUPERUSER_USERNAME` / `_EMAIL` / `_PASSWORD` | Render | La contraseña sí |
+| `FIREBASE_PROJECT_ID` | Render y cmd local | No |
+| `CORS_ALLOWED_ORIGINS` | Render (URL de Vercel, sin `/` final) | No |
+| `VITE_API_URL` | Vercel y `frontend/.env` | No |
+| `VITE_FIREBASE_*` (apiKey, authDomain, projectId, appId) | Vercel y `frontend/.env` | No: viajan al navegador |
 
-| Campo | Valor |
-|---|---|
-| Build Command | `bash build.sh` |
-| Start Command | `python -m gunicorn config.wsgi:application` |
-| `DATABASE_URL` | la *Internal Database URL* de tu base |
-| `SECRET_KEY` | un texto largo y aleatorio |
-| `DJANGO_SUPERUSER_*` | los tres valores del administrador |
+## Despliegue
 
-## 5. Verifica tu API
+- **Render** despliega `backend/` (Blueprint `render.yaml`, `rootDir: backend`). `build.sh` instala, migra, crea el superusuario y carga los datos de prueba.
+- **Vercel** despliega `frontend/` (Root Directory: `frontend`). `frontend/vercel.json` hace que recargar cualquier ruta funcione.
+- **Firebase**: proveedor Google habilitado y el dominio de Vercel en *Dominios autorizados*.
+- Cada merge a `main` despliega solo los dos lados.
 
-Desde tu Codespace:
+## Cómo trabajamos
 
-```bash
-python herramientas/verificar.py https://tu-api.onrender.com --repo .
-```
-
-El script lee el esquema de tu propia API, revisa el contrato mínimo y la carpeta de evidencias, y te dice qué falta. Córrelo cuantas veces quieras.
-
-## Cosas que te pueden pasar
-
-- **La primera petición tarda casi un minuto.** El plan gratis de Render apaga el servicio tras 15 minutos sin uso. Espera a que despierte y vuelve a intentar.
-- **`DisallowedHost` o `Bad Request (400)` al abrir tu URL.** El dominio no está en `ALLOWED_HOSTS`. En Render se agrega solo con `RENDER_EXTERNAL_HOSTNAME`; si usas un dominio propio, agrégalo a mano.
-- **`CSRF verification failed` al usar los formularios de la API navegable en el Codespace.** Abre la API desde la URL del puerto reenviado, la que termina en `app.github.dev`. `settings.py` ya la registra.
-- **La API navegable se ve sin estilos en Render.** Revisa en el log del despliegue que `collectstatic` haya corrido.
-- **La base de datos gratis de Render vence a los 30 días.** Alcanza para la actividad. Después de eso tus datos se pierden.
+Una rama por tarea que sale de `main`, commits pequeños desde la cuenta de quien hizo el trabajo, pull request y revisión de la otra persona del equipo antes de fusionar. Las reglas para los agentes están en [AGENTS.md](AGENTS.md) y las decisiones de seguridad en [DECISIONES.md](DECISIONES.md).
